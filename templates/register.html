@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+  <h2>Register</h2>
+
+  {% if session.get('username') %}
+    <div class="alert alert-success">
+      Logged in as <strong>{{ session['username'] }}</strong>.
+      <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm float-end">Logout</a>
+    </div>
+  {% endif %}
+
+  <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.fname.label(class="form-label") }}
+      {{ form.fname(class="form-control") }}
+      {% for error in form.fname.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.lname.label(class="form-label") }}
+      {{ form.lname(class="form-control") }}
+      {% for error in form.lname.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.email.label(class="form-label") }}
+      {{ form.email(class="form-control") }}
+      {% for error in form.email.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.username.label(class="form-label") }}
+      {{ form.username(class="form-control") }}
+      {% for error in form.username.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.password.label(class="form-label") }}
+      {{ form.password(class="form-control") }}
+      {% for error in form.password.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+    </div>
+
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+
+  <a href="{{ url_for('login') }}" class="btn btn-secondary mt-3">Go to Login Page</a>
+</div>
+
+<div class="container mt-4">
+  <h3>Registered Users</h3>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>First</th>
+        <th>Last</th>
+        <th>Email</th>
+        <th>Username</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for person in allpeople %}
+      <tr>
+        <th scope="row">{{ person.id }}</th>
+        <td>{{ person.fname }}</td>
+        <td>{{ person.lname }}</td>
+        <td>{{ person.email }}</td>
+        <td>{{ person.username }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
